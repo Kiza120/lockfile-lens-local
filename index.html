@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Lockfile Lens Local — npm change inspector</title>
+<style>
+:root{color-scheme:dark;--bg:#101821;--panel:#172530;--line:#314350;--fg:#e8f3f6;--muted:#a9bcc7;--mint:#52e0bd;--orange:#ffc27b;--purple:#c7c1ff;--red:#ffb4bc;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#193b43 0%,transparent 42%),var(--bg);color:var(--fg)}main{max-width:1180px;padding:24px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;gap:12px}.brand{font-weight:850;font-size:1.2rem;letter-spacing:-.03em}.brand em{font-size:.77rem;letter-spacing:.15em;font-style:normal;color:var(--mint);margin-left:.5rem}.status{border:1px solid #477d73;padding:5px 10px;border-radius:20px;font-size:.73rem;font-weight:700;color:var(--mint);white-space:nowrap}h1{font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.06;letter-spacing:-.045em;max-width:870px;margin:10px 0 16px}.eyebrow{font-size:.73rem;font-weight:850;letter-spacing:.16em;color:var(--mint);text-transform:uppercase}.lede{max-width:800px;font-size:1.06rem;color:var(--muted);margin:0 0 24px}h2{font-size:1.06rem;letter-spacing:.02em;margin:0 0 12px}.panel{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin:0 0 18px}.filegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.filebox{display:block;min-width:0;padding:16px;border:1px dashed #536978;border-radius:12px;color:var(--muted);background:#122029}.filebox span{display:block;color:var(--fg);font-weight:750;margin:0 0 7px}.filebox input{max-width:100%;font-size:.8rem}input[type=file]::file-selector-button{border:0;border-radius:5px;padding:6px;color:var(--fg);background:#304555;font-weight:700}button,select,input[type=search]{font:inherit;border:1px solid #46616b;border-radius:9px;padding:10px 14px;background:#1a3039;color:var(--fg);min-height:44px}button{font-weight:800;cursor:pointer}button:disabled{opacity:.5;cursor:default}button.primary{color:#08261e;background:var(--mint);border-color:var(--mint)}button:hover:not(:disabled),button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 0}#status{margin-top:12px;color:var(--mint);min-height:1.5em;font-size:.9rem}#status.error{color:var(--red)}.facts{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;margin:10px 0 16px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.metric{padding:15px 12px;background:#172b34;border:1px solid var(--line);border-radius:12px}.metric small{display:block;text-transform:uppercase;font-size:.69rem;color:var(--muted);font-weight:800;letter-spacing:.08em}.metric b{font-size:2rem;color:var(--mint);font-variant-numeric:tabular-nums}.metric.warning b{color:var(--orange)}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.list{margin:0;padding:0;list-style:none}.list li{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);word-break:break-word}.list li:last-child{border-bottom:0}.tag{display:inline-block;font-size:.73rem;font-weight:800;padding:2px 8px;border-radius:12px;background:#304353;color:#dfe9ec;white-space:nowrap}.tag.added{background:#154c40;color:#afffe5}.tag.removed{background:#532d3a;color:#ffced4}.tag.changed{background:#403764;color:#e3deff}.tag.review{background:#593f22;color:#ffe0a6}.quiet{color:var(--muted);font-size:.85rem}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:end}.toolbar label{font-size:.76rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}.toolbar input{max-width:100%}.toolbar input[type=search]{width:250px}#rows{display:grid;gap:6px}.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr);gap:10px;padding:12px 10px;border:1px solid var(--line);border-radius:10px;background:#13202a;align-items:start}.row b,.row code{overflow-wrap:anywhere;word-break:break-word}.row code{font:0.87rem ui-monospace,monospace;color:#dce7f1}.row small{display:block;color:var(--muted);font-size:.76rem;margin-top:3px}.row .details{grid-column:1/-1;font-size:.84rem;color:var(--muted)}.row .detailtext{overflow-wrap:anywhere}.reviewtext{color:var(--orange);font-size:.82rem}.row details summary{cursor:pointer;color:var(--purple);font-weight:700}.row details p{margin:8px 0 0}.legend{display:flex;gap:13px;flex-wrap:wrap;margin:8px 0 0;font-size:.79rem;color:var(--muted)}footer{font-size:.8rem;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.hidden{display:none!important}.count{margin:6px 0;color:var(--muted);font-size:.8rem}.bar{height:8px;border-radius:6px;background:#243947;overflow:hidden}.bar span{display:block;height:100%;background:var(--mint)}.graphline{display:grid;grid-template-columns:1fr 90px;gap:12px;margin:8px 0 15px}.graphline span{font-weight:700;color:var(--mint);text-align:right}.graphline p{margin:0;font-size:.84rem}
+@media(max-width:720px){main{padding:14px}header{margin-bottom:20px}.brand{font-size:1rem}.brand em{font-size:.66rem}.status{font-size:.64rem}.filegrid,.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr 1fr}.row div:first-child{grid-column:1/-1}.panel{padding:14px}.toolbar input[type=search]{width:100%}.toolbar label:first-child{flex-basis:100%}.lede{font-size:.95rem}}
+</style></head>
+<body><main>
+<header><div class="brand">Lockfile Lens <em>LOCAL</em></div><div class="status">● OFFLINE · v0.1.0</div></header>
+<div class="eyebrow">npm dependency change review</div>
+<h1>See what shifted before the next install.</h1>
+<p class="lede">Compare two npm package-lock snapshots. Inspect nested copies, direct dependency declarations, source and integrity changes, and potential review signals without installing packages or calling a registry.</p>
+<section class="panel" aria-labelledby="compareHeading">
+<h2 id="compareHeading">01 / Feed your comparison</h2>
+<p class="quiet">Package-lock v2/v3 with a root entry · up to 8 MiB / 20,000 package entries each.</p>
+<div class="filegrid"><label class="filebox" for="baseline"><span>Baseline lockfile</span><input id="baseline" type="file" accept=".json,application/json"></label><label class="filebox" for="candidate"><span>Candidate lockfile</span><input id="candidate" type="file" accept=".json,application/json"></label></div>
+<div class="actions"><button id="demo" class="primary">Load synthetic demo</button><button id="compare" disabled>Compare files</button><button id="clear">Clear</button><button id="export" disabled>Export JSON</button></div>
+<div id="status" role="status" aria-live="polite">Ready to inspect. Your selected files stay in this browser.</div>
+</section>
+<section id="results" class="hidden" aria-label="Comparison results">
+<div class="eyebrow">02 / Change summary</div>
+<div id="facts" class="facts"></div><div class="metrics" id="metrics"></div>
+<div class="grid">
+<section class="panel"><h2>Root declaration changes</h2><ul class="list" id="direct"></ul><p class="quiet">Scope changes and requested specification changes are detected without exposing raw range strings.</p></section>
+<section class="panel"><h2>Reachability estimate</h2><div id="graph"></div><p class="quiet">Static regular/optional edges from declared roots. Workspace links and nested peer resolution are outside this model.</p></section>
+</div>
+<section class="panel">
+<h2>03 / Installed path changes</h2>
+<p class="quiet">Review signals are not CVEs or confirmed tampering. Equal package counts can hide important changes.</p>
+<div class="toolbar"><label>Filter by package/path<input id="search" type="search" placeholder="e.g. demo-router" maxlength="160"></label><label>Change type<select id="type"><option value="">All changes</option><option>added</option><option>changed</option><option>removed</option></select></label><label>Review signal<select id="review"><option value="">Any</option><option value="yes">Review only</option><option value="no">No signals</option></select></label></div>
+<div class="count" id="count" aria-live="polite"></div><div id="rows"></div><div class="actions"><button id="more" class="hidden">Show 100 more</button></div>
+</section></section>
+<footer>Read-only heuristic review, not a vulnerability scanner or package verification. The JSON export includes package names, installed paths and safe SemVer strings; these can identify private dependencies, so review before sharing. Source URLs, integrity values, and raw requested ranges never appear in reports. No package is downloaded or executed. Synthetic demonstration uses imaginary packages and URLs.</footer>
+</main><script>
+// Lockfile Lens Local: read-only semantic comparison of npm lockfile v2/v3.
+// npm install paths are identities, not merely package names.
+const MAX_BYTES = 8 * 1024 * 1024;
+const MAX_PACKAGES = 20_000;
+const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+const categories=['dependencies','devDependencies','optionalDependencies','peerDependencies'];
+const flags=['dev','optional','devOptional','inBundle','hasInstallScript','link','hasShrinkwrap'];
+const packageName = /^(?:@[a-zA-Z0-9._~-]+\/)?[a-zA-Z0-9._~-]+$/;
+const safeVersion = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
+const safeSegment = x => !!x && x!=='.' && x!=='..' && x!=='__proto__' && x!=='prototype' && x!=='constructor' && /^[a-zA-Z0-9@._~-]+$/.test(x);
+function validPath(path){
+  return path.length<=2048 && path.split('/').every(safeSegment);
+}
+function installedBoundary(path) {
+  const match=/(^|\/)node_modules\//.exec(path);
+  return match?match.index+match[1].length:-1;
+}
+function displayPath(path) {
+  // Hide workspace directory names; paths can still reveal package names.
+  const nm=installedBoundary(path);
+  return nm>=0?path.slice(nm):'[workspace path]';
+}
+function parseDeclaration(obj,category){
+  if(!own(obj,category))return new Map();
+  if(!record(obj[category]))throw new Error('Invalid dependency declaration map.');
+  const rows=Object.entries(obj[category]);
+  if(rows.length>MAX_PACKAGES)throw new Error('Too many dependency entries.');
+  for(const [name,value] of rows){
+    if(!packageName.test(name) || name.length>214 || typeof value!=='string' || value.length>4096)
+      throw new Error('Invalid dependency declaration.');
+  }
+  return new Map(rows);
+}
+function parseLockfile(text){
+  if(typeof text!=='string' || text.length>MAX_BYTES || new TextEncoder().encode(text).length>MAX_BYTES)
+    throw new Error('Input exceeds the 8 MiB limit.');
+  let doc;
+  try { doc=JSON.parse(text.replace(/^\uFEFF/,'')); } catch{throw new Error('Invalid JSON lockfile.');}
+  if(!record(doc)||![2,3].includes(doc.lockfileVersion)||!record(doc.packages)||!own(doc.packages,'')||!record(doc.packages['']))
+    throw new Error('Expected npm package-lock v2/v3 including packages and the root entry.');
+  const rows=Object.entries(doc.packages);
+  if(rows.length-1>MAX_PACKAGES)throw new Error('Input exceeds the 20,000 package entry limit.');
+  const root=doc.packages[''];
+  const declarations=Object.fromEntries(categories.map(c=>[c,parseDeclaration(root,c)]));
+  const entries=new Map();
+  let workspaceEntries=0;
+  let edgeBudget=100_000;
+  for(const [path,p] of rows){
+    if(path==='')continue;
+    if(!validPath(path)||!record(p))throw new Error('Invalid relative package path or entry.');
+    for(const k of ['version','resolved','integrity','name']){
+      if(own(p,k)&&(typeof p[k]!=='string'||p[k].length>4096))throw new Error('Invalid package metadata.');
+    }
+    for(const k of flags)if(own(p,k)&&typeof p[k]!=='boolean')throw new Error('Invalid package flag.');
+    const deps=Object.fromEntries(categories.map(c=>[c,parseDeclaration(p,c)]));
+    edgeBudget-=Object.values(deps).reduce((sum,v)=>sum+v.size,0);
+    if(edgeBudget<0) throw new Error('Too many dependency declarations.');
+    if(installedBoundary(path)<0)workspaceEntries++;
+    entries.set(path,{...p,deps});
+  }
+  return {version:doc.lockfileVersion,declarations,entries,workspaceEntries};
+}
+function sourceType(resolved,link=false){
+  if(link)return 'local link';
+  if(resolved===undefined||resolved==='')return 'unspecified';
+  if(/^file:|^\.\.?\/|^\//i.test(resolved))return 'local file';
+  if(/^git[+:]|^git@|^ssh:|^github:|^gitlab:|^bitbucket:/i.test(resolved))return 'git';
+  try {
+    const u=new URL(resolved);
+    if(u.protocol==='https:')return u.hostname==='registry.npmjs.org'?'npm registry (HTTPS)':'other HTTPS';
+    if(u.protocol==='http:')return 'HTTP (unencrypted)';
+  } catch{}
+  return 'other source';
+}
+const viewVersion = p => p?.version===undefined?'—':safeVersion.test(p.version)?p.version:'[non-semver]';
+const same = (a,b) => a===b;
+const sorted = set => [...set].sort((a,b)=>a<b?-1:a>b?1:0);
+function namesForRoot(lock){
+  const out=new Map();
+  for(const c of categories)for(const [n,s] of lock.declarations[c]){
+    if(!out.has(n))out.set(n,{});
+    out.get(n)[c]=s;
+  }
+  return out;
+}
+function directScopes(lock,path){
+  if(!path.startsWith('node_modules/'))return [];
+  const n=path.slice(13);
+  if(!packageName.test(n))return [];
+  return categories.filter(c=>lock.declarations[c].has(n));
+}
+// Static nearest-ancestor installed-path lookup for regular dependencies. Does not
+// emulate npm peer hoisting, symlinks, exports, or workspace linking.
+function resolvePath(lock,path,name){
+  let base=path;
+  while(base!==null){
+    const candidate=(base?base+'/':'')+'node_modules/'+name;
+    if(lock.entries.has(candidate))return candidate;
+    const i=base.lastIndexOf('/node_modules/');
+    if(i>=0)base=base.slice(0,i);
+    else if(base)base='';
+    else base=null;
+  }
+  return null;
+}
+function graph(lock){
+  const parents=new Map(),edges=new Map();
+  let unresolved=0;
+  const roots=namesForRoot(lock);
+  const queue=[];
+  for(const n of sorted(roots.keys())){
+    const path=resolvePath(lock,'',n);
+    if(!path){unresolved++;continue;}
+    if(!parents.has(path)){parents.set(path,null);queue.push(path);}
+  }
+  for(const [path,p] of lock.entries){
+    if(p.link||installedBoundary(path)<0)continue;
+    const deps=new Set([...p.deps.dependencies.keys(),...p.deps.optionalDependencies.keys()]);
+    const next=[];
+    for(const n of sorted(deps)){
+      const child=resolvePath(lock,path,n);
+      if(child)next.push(child);else unresolved++;
+    }
+    edges.set(path,next);
+  }
+  for(let i=0;i<queue.length;i++){
+    const parent=queue[i];
+    for(const child of edges.get(parent)||[]){
+      if(parents.has(child))continue;
+      parents.set(child,parent);queue.push(child);
+    }
+  }
+  return {parents,unresolved,reachable:parents.size};
+}
+function pathChain(g,path){
+  if(!g.parents.has(path))return [];
+  const result=[];
+  let p=path;
+  while(p!==null && result.length<20){result.unshift(displayPath(p));p=g.parents.get(p);}
+  if(p!==null)result.unshift('…');
+  return result;
+}
+function releaseDirection(a,b){
+  if(!a || !b || !safeVersion.test(a) || !safeVersion.test(b))return 'non-semver / unknown';
+  const strip = x=>x.split('+')[0];
+  const parse = x => {const [base,...rest]=strip(x).split('-');return [base.split('.').map(BigInt),rest.join('-')?rest.join('-').split('.'):null];};
+  const [aa,ap]=parse(a),[bb,bp]=parse(b);
+  for(let i=0;i<3;i++)if(aa[i]!==bb[i])return (bb[i]>aa[i]?'upgrade: ':'downgrade: ')+['major','minor','patch'][i];
+  if(JSON.stringify(ap)===JSON.stringify(bp))return 'build metadata only';
+  // This is a label, not a semver ordering claim for prerelease identifiers.
+  return 'prerelease changed';
+}
+function mapEqual(a,b){
+  return a.size===b.size&&[...a].every(([k,v])=>b.get(k)===v);
+}
+function metadataChanges(a,b){
+  if(!a||!b)return [];
+  const changes=[];
+  for(const key of ['version','resolved','integrity','name'])if(!same(a[key],b[key]))changes.push(key==='resolved'?'source':key);
+  for(const key of flags)if(Boolean(a[key])!==Boolean(b[key]))changes.push(key);
+  for(const c of categories)if(!mapEqual(a.deps[c],b.deps[c]))changes.push(c);
+  return changes;
+}
+function riskReasons(a,b,changes,status){
+  if(!b)return [];
+  const reason=[];
+  const oldType=a?sourceType(a.resolved,a.link):'—';
+  const newType=sourceType(b.resolved,b.link);
+  if(newType==='HTTP (unencrypted)' && (!a || changes.includes('source')))reason.push('unencrypted HTTP source added/changed');
+  if((status==='added'||changes.includes('source')||changes.includes('link'))&&['git','local file','local link','other source','other HTTPS'].includes(newType))reason.push('non-default source added/changed');
+  if(a && oldType!==newType)reason.push('source category changed');
+  if(a&&changes.includes('source')&&a.version===b.version)reason.push('same version, different source');
+  if(a&&changes.includes('integrity')&&a.version===b.version)reason.push('same version, different integrity');
+  if(a?.integrity&&!b.integrity)reason.push('integrity field removed');
+  if(b.hasInstallScript&&!a?.hasInstallScript)reason.push('install-script flag added');
+  // No integrity field for local links / Git is common; avoid a blanket alert.
+  if((status==='added'||changes.includes('source'))&&newType==='npm registry (HTTPS)'&&!b.integrity)reason.push('registry entry has no integrity field');
+  return reason;
+}
+function compareLocks(baseline,candidate){
+  const before=typeof baseline==='string'?parseLockfile(baseline):baseline;
+  const after=typeof candidate==='string'?parseLockfile(candidate):candidate;
+  const bg=graph(before),ag=graph(after);
+  const direct=[];
+  const bd=namesForRoot(before),ad=namesForRoot(after);
+  for(const name of sorted(new Set([...bd.keys(),...ad.keys()]))){
+    const a=bd.get(name),b=ad.get(name);
+    if(a&&b&&categories.every(c=>a[c]===b[c]))continue;
+    direct.push({name,status:!a?'added':!b?'removed':'changed',before:a?Object.keys(a):[],after:b?Object.keys(b):[]});
+  }
+  const packages=[];
+  for(const path of sorted(new Set([...before.entries.keys(),...after.entries.keys()]))){
+    const a=before.entries.get(path),b=after.entries.get(path);
+    const changes=metadataChanges(a,b);
+    // Root declaration scope changes can matter even if installed entry is untouched.
+    const dsA=a?directScopes(before,path):[],dsB=b?directScopes(after,path):[];
+    if(a&&b&&JSON.stringify(dsA)!==JSON.stringify(dsB))changes.push('root scope');
+    if(a&&b&&!changes.length)continue;
+    const status=!a?'added':!b?'removed':'changed';
+    packages.push({
+      path:displayPath(path),status,role:(dsA.length||dsB.length)?'direct':installedBoundary(path)>=0?'transitive / other':'workspace',
+      before:viewVersion(a),after:viewVersion(b),
+      direction:a&&b&&changes.includes('version')?releaseDirection(a.version,b.version):null,
+      previousSource:a?sourceType(a.resolved,a.link):'—',source:b?sourceType(b.resolved,b.link):'—',
+      changes,review:riskReasons(a,b,changes,status),
+      chain:pathChain(b?ag:bg,path)
+    });
+  }
+  const count=status=>packages.filter(p=>p.status===status).length;
+  return {schemaVersion:1,baselineFormat:before.version,candidateFormat:after.version,
+    counts:{baseline:before.entries.size,candidate:after.entries.size,added:count('added'),removed:count('removed'),changed:count('changed'),review:packages.filter(p=>p.review.length).length,rootChanges:direct.length},
+    graph:{beforeReachable:bg.reachable,afterReachable:ag.reachable,beforeUnresolved:bg.unresolved,afterUnresolved:ag.unresolved,beforeWorkspace:before.workspaceEntries,afterWorkspace:after.workspaceEntries},
+    direct,packages};
+}
+
+const DEMO_BASE="{\n  \"name\": \"demo-app\",\n  \"lockfileVersion\": 3,\n  \"packages\": {\n    \"\": {\n      \"name\": \"demo-app\",\n      \"version\": \"1.0.0\",\n      \"dependencies\": {\n        \"demo-router\": \"^2.0.0\",\n        \"demo-codec\": \"^1.0.0\"\n      },\n      \"devDependencies\": {\n        \"demo-lint\": \"^1.0.0\"\n      }\n    },\n    \"node_modules/demo-router\": {\n      \"version\": \"2.0.1\",\n      \"resolved\": \"https://registry.npmjs.org/demo-router/-/demo-router-2.0.1.tgz\",\n      \"integrity\": \"sha512-DEMODEMOROUTER201\",\n      \"dependencies\": {\n        \"demo-util\": \"^1.0.0\",\n        \"demo-math\": \"^1.0.0\"\n      }\n    },\n    \"node_modules/demo-codec\": {\n      \"version\": \"1.2.0\",\n      \"resolved\": \"https://registry.npmjs.org/demo-codec/-/demo-codec-1.2.0.tgz\",\n      \"integrity\": \"sha512-DEMODEMOCODEC120\",\n      \"dependencies\": {\n        \"demo-util\": \"^1.0.0\"\n      }\n    },\n    \"node_modules/demo-util\": {\n      \"version\": \"1.0.0\",\n      \"resolved\": \"https://registry.npmjs.org/demo-util/-/demo-util-1.0.0.tgz\",\n      \"integrity\": \"sha512-DEMODEMOUTIL100\"\n    },\n    \"node_modules/demo-math\": {\n      \"version\": \"1.0.0\",\n      \"resolved\": \"https://registry.npmjs.org/demo-math/-/demo-math-1.0.0.tgz\",\n      \"integrity\": \"sha512-DEMODEMOMATH100\"\n    },\n    \"node_modules/demo-lint\": {\n      \"version\": \"1.0.0\",\n      \"resolved\": \"https://registry.npmjs.org/demo-lint/-/demo-lint-1.0.0.tgz\",\n      \"integrity\": \"sha512-DEMODEMOLINT100\",\n      \"dev\": true\n    },\n    \"node_modules/demo-router/node_modules/demo-math\": {\n      \"version\": \"1.0.2\",\n      \"resolved\": \"https://registry.npmjs.org/demo-math/-/demo-math-1.0.2.tgz\",\n      \"integrity\": \"sha512-DEMODEMOMATH102\"\n    }\n  }\n}\n";
+const DEMO_CANDIDATE="{\n  \"name\": \"demo-app\",\n  \"lockfileVersion\": 2,\n  \"packages\": {\n    \"\": {\n      \"name\": \"demo-app\",\n      \"version\": \"1.0.0\",\n      \"dependencies\": {\n        \"demo-router\": \"^3.0.0\",\n        \"demo-codec\": \"^1.0.0\",\n        \"demo-extra\": \"^1.0.0\"\n      },\n      \"devDependencies\": {}\n    },\n    \"node_modules/demo-router\": {\n      \"version\": \"3.0.0\",\n      \"resolved\": \"https://registry.npmjs.org/demo-router/-/demo-router-3.0.0.tgz\",\n      \"integrity\": \"sha512-DEMODEMOROUTER300\",\n      \"dependencies\": {\n        \"demo-util\": \"^1.0.0\",\n        \"demo-math\": \"^1.0.0\"\n      }\n    },\n    \"node_modules/demo-codec\": {\n      \"version\": \"1.2.0\",\n      \"resolved\": \"https://registry.npmjs.org/demo-codec/-/demo-codec-1.2.0.tgz\",\n      \"integrity\": \"sha512-DEMOCHANGED\",\n      \"dependencies\": {\n        \"demo-util\": \"^1.0.0\"\n      }\n    },\n    \"node_modules/demo-util\": {\n      \"version\": \"1.0.0\",\n      \"resolved\": \"https://example.invalid/synthetic-mirror.tgz\",\n      \"integrity\": \"sha512-DEMODEMOUTIL100\"\n    },\n    \"node_modules/demo-math\": {\n      \"version\": \"1.0.0\",\n      \"resolved\": \"https://registry.npmjs.org/demo-math/-/demo-math-1.0.0.tgz\",\n      \"integrity\": \"sha512-DEMODEMOMATH100\"\n    },\n    \"node_modules/demo-router/node_modules/demo-math\": {\n      \"version\": \"1.0.3\",\n      \"resolved\": \"https://registry.npmjs.org/demo-math/-/demo-math-1.0.3.tgz\",\n      \"integrity\": \"sha512-DEMODEMOMATH103\"\n    },\n    \"node_modules/demo-extra\": {\n      \"version\": \"1.0.0\",\n      \"resolved\": \"https://registry.npmjs.org/demo-extra/-/demo-extra-1.0.0.tgz\",\n      \"integrity\": \"sha512-DEMODEMOEXTRA100\",\n      \"hasInstallScript\": true,\n      \"dependencies\": {\n        \"demo-util\": \"^1.0.0\"\n      }\n    }\n  }\n}\n";
+const $=id=>document.getElementById(id);
+const mk=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const append=(parent,...nodes)=>parent.append(...nodes);
+const reset=node=>node.replaceChildren();
+const status=(text,error=false)=>{$('status').textContent=text;$('status').classList.toggle('error',error)};
+let report=null,limit=100,sequence=0;
+function metric(label,value,warning=false){
+  const el=mk('div',undefined,'metric'+(warning?' warning':''));
+  append(el,mk('small',label),mk('b',String(value)));return el;
+}
+function render(){
+  const {counts,graph,direct}=report;
+  const m=$('metrics');reset(m);
+  append(m,metric('Added',counts.added),metric('Removed',counts.removed),metric('Changed',counts.changed),metric('Review flagged',counts.review,true));
+  $('facts').textContent='Lock format v'+report.baselineFormat+' → v'+report.candidateFormat+' · Entries '+counts.baseline+' → '+counts.candidate+' · '+counts.rootChanges+' root declaration changes';
+  const d=$('direct');reset(d);
+  if(!direct.length)d.append(mk('li','No root declaration changes.'));
+  for(const item of direct.slice(0,100)){
+    const row=mk('li');const name=mk('div');append(name,mk('b',item.name),mk('small',' '+(item.before.join(', ')||'—')+' → '+(item.after.join(', ')||'—'),'quiet'));
+    append(row,name,mk('span',item.status,'tag '+item.status));d.append(row);
+  }
+  if(direct.length>100)d.append(mk('li','First 100 shown; full list in JSON.'));
+  const g=$('graph');reset(g);
+  for(const [label,reach,total] of [['Baseline',graph.beforeReachable,counts.baseline],['Candidate',graph.afterReachable,counts.candidate]]){
+    const row=mk('div',undefined,'graphline'), left=mk('div');
+    const bar=mk('div',undefined,'bar'),fill=mk('span');
+    fill.style.width=(total?100*reach/total:0)+'%';bar.append(fill);append(left,mk('p',label),bar);append(row,left,mk('span',reach+' / '+total));g.append(row);
+  }
+  append(g,mk('p','Unresolved lookups: '+graph.beforeUnresolved+' → '+graph.afterUnresolved,'quiet'),mk('p','Workspace entries: '+graph.beforeWorkspace+' → '+graph.afterWorkspace,'quiet'));
+  $('results').classList.remove('hidden');$('export').disabled=false;
+  renderRows();status('Comparison complete · '+counts.review+' changed entries with review signals.');
+}
+function renderRows(){
+  const node=$('rows');reset(node);
+  const search=$('search').value.toLowerCase(),type=$('type').value,review=$('review').value;
+  const rows=report.packages.filter(p=>p.path.toLowerCase().includes(search)&&(!type||p.status===type)&&(!review||(review==='yes')===Boolean(p.review.length)));
+  $('count').textContent='Showing '+Math.min(rows.length,limit)+' of '+rows.length+' matching changes ('+report.packages.length+' total).';
+  $('more').classList.toggle('hidden',rows.length<=limit);
+  if(!rows.length)node.append(mk('p','No changes match this view.','quiet'));
+  for(const p of rows.slice(0,limit)){
+    const row=mk('article',undefined,'row');
+    const loc=mk('div');append(loc,mk('code',p.path),mk('small',p.role),mk('span',p.status,'tag '+p.status));
+    const version=mk('div');append(version,mk('b',p.before+' → '+p.after),mk('small',p.direction||'Version comparison'));
+    const flag=mk('div');append(flag,mk('span',p.review.length?'Review '+p.review.length:'No signal','tag '+(p.review.length?'review':'')),mk('small',p.previousSource+' → '+p.source));
+    const details=mk('details',undefined,'details');append(details,mk('summary','See changed fields & root path'),mk('p','Changed fields: '+(p.changes.join(', ')||'entry '+p.status),'detailtext'),mk('p',p.chain.length?'Root path: '+p.chain.join(' → '):'No supported root path inferred.','detailtext'));
+    if(p.review.length)details.append(mk('p',p.review.join(' · '),'reviewtext'));
+    append(row,loc,version,flag,details);node.append(row);
+  }
+}
+function invalidate(message){sequence++;report=null;$('export').disabled=true;$('results').classList.add('hidden');$('compare').disabled=!($('baseline').files.length&&$('candidate').files.length);status(message);}
+$('baseline').onchange=$('candidate').onchange=()=>invalidate('Files selected. Compare when both are ready.');
+$('clear').onclick=()=>{$('baseline').value=$('candidate').value='';$('search').value='';$('type').value='';$('review').value='';limit=100;invalidate('Cleared. Your selected files stay in this browser.')};
+$('compare').onclick=async()=>{
+  const ticket=++sequence;
+  report=null;$('results').classList.add('hidden');$('export').disabled=true;
+  const a=$('baseline').files[0],b=$('candidate').files[0];
+  if(!a||!b)return status('Select two files first.',true);
+  if(a.size>MAX_BYTES||b.size>MAX_BYTES)return status('Input exceeds the 8 MiB limit.',true);
+  status('Comparing files…');
+  try{const [x,y]=await Promise.all([a.text(),b.text()]);if(ticket!==sequence)return;report=compareLocks(x,y);limit=100;$('search').value='';$('type').value='';$('review').value='';render();}
+  catch(e){if(ticket===sequence)status(e.message,true);}
+};
+$('demo').onclick=()=>{sequence++;$('baseline').value=$('candidate').value='';$('compare').disabled=true;report=compareLocks(DEMO_BASE,DEMO_CANDIDATE);limit=100;$('search').value='';$('type').value='';$('review').value='';render();};
+for(const id of ['search','type','review'])$(id).oninput=()=>{limit=100;if(report)renderRows()};
+$('more').onclick=()=>{limit+=100;renderRows()};
+$('export').onclick=()=>{if(!report)return;const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=mk('a');a.href=url;a.download='lockfile-lens-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+</script></body></html>

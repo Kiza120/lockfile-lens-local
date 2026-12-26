@@ -1,0 +1,57 @@
+{
+  "name": "demo-app",
+  "lockfileVersion": 2,
+  "packages": {
+    "": {
+      "name": "demo-app",
+      "version": "1.0.0",
+      "dependencies": {
+        "demo-router": "^3.0.0",
+        "demo-codec": "^1.0.0",
+        "demo-extra": "^1.0.0"
+      },
+      "devDependencies": {}
+    },
+    "node_modules/demo-router": {
+      "version": "3.0.0",
+      "resolved": "https://registry.npmjs.org/demo-router/-/demo-router-3.0.0.tgz",
+      "integrity": "sha512-DEMODEMOROUTER300",
+      "dependencies": {
+        "demo-util": "^1.0.0",
+        "demo-math": "^1.0.0"
+      }
+    },
+    "node_modules/demo-codec": {
+      "version": "1.2.0",
+      "resolved": "https://registry.npmjs.org/demo-codec/-/demo-codec-1.2.0.tgz",
+      "integrity": "sha512-DEMOCHANGED",
+      "dependencies": {
+        "demo-util": "^1.0.0"
+      }
+    },
+    "node_modules/demo-util": {
+      "version": "1.0.0",
+      "resolved": "https://example.invalid/synthetic-mirror.tgz",
+      "integrity": "sha512-DEMODEMOUTIL100"
+    },
+    "node_modules/demo-math": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/demo-math/-/demo-math-1.0.0.tgz",
+      "integrity": "sha512-DEMODEMOMATH100"
+    },
+    "node_modules/demo-router/node_modules/demo-math": {
+      "version": "1.0.3",
+      "resolved": "https://registry.npmjs.org/demo-math/-/demo-math-1.0.3.tgz",
+      "integrity": "sha512-DEMODEMOMATH103"
+    },
+    "node_modules/demo-extra": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/demo-extra/-/demo-extra-1.0.0.tgz",
+      "integrity": "sha512-DEMODEMOEXTRA100",
+      "hasInstallScript": true,
+      "dependencies": {
+        "demo-util": "^1.0.0"
+      }
+    }
+  }
+}

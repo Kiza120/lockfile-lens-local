@@ -1,0 +1,55 @@
+{
+  "name": "demo-app",
+  "lockfileVersion": 3,
+  "packages": {
+    "": {
+      "name": "demo-app",
+      "version": "1.0.0",
+      "dependencies": {
+        "demo-router": "^2.0.0",
+        "demo-codec": "^1.0.0"
+      },
+      "devDependencies": {
+        "demo-lint": "^1.0.0"
+      }
+    },
+    "node_modules/demo-router": {
+      "version": "2.0.1",
+      "resolved": "https://registry.npmjs.org/demo-router/-/demo-router-2.0.1.tgz",
+      "integrity": "sha512-DEMODEMOROUTER201",
+      "dependencies": {
+        "demo-util": "^1.0.0",
+        "demo-math": "^1.0.0"
+      }
+    },
+    "node_modules/demo-codec": {
+      "version": "1.2.0",
+      "resolved": "https://registry.npmjs.org/demo-codec/-/demo-codec-1.2.0.tgz",
+      "integrity": "sha512-DEMODEMOCODEC120",
+      "dependencies": {
+        "demo-util": "^1.0.0"
+      }
+    },
+    "node_modules/demo-util": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/demo-util/-/demo-util-1.0.0.tgz",
+      "integrity": "sha512-DEMODEMOUTIL100"
+    },
+    "node_modules/demo-math": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/demo-math/-/demo-math-1.0.0.tgz",
+      "integrity": "sha512-DEMODEMOMATH100"
+    },
+    "node_modules/demo-lint": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/demo-lint/-/demo-lint-1.0.0.tgz",
+      "integrity": "sha512-DEMODEMOLINT100",
+      "dev": true
+    },
+    "node_modules/demo-router/node_modules/demo-math": {
+      "version": "1.0.2",
+      "resolved": "https://registry.npmjs.org/demo-math/-/demo-math-1.0.2.tgz",
+      "integrity": "sha512-DEMODEMOMATH102"
+    }
+  }
+}

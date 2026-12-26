@@ -1,0 +1,1 @@
+{"name":"lockfile-lens-local","version":"0.1.0","private":true,"type":"module","description":"Local semantic diff of npm package-lock snapshots","scripts":{"test":"node --test core.test.mjs","build":"node build.mjs","demo":"node cli.mjs baseline.json candidate.json"},"engines":{"node":">=20"}}
